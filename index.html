@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        :root{
+            --color-red: red;
+            --color-green: green;
+            --color-blue: blue;
+            --color-white: rgb(255, 255, 255);
+        }
+        *,
+        *::after,
+        *::before{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: var(--color-white);
+        }
+        .page{
+            height: 100dvh;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+        }
+        main{
+            height: fit-content;
+            margin: 0 auto;
+            width: 60%;
+            height: 50%;
+            position: relative;
+            & > header{
+                min-height: 50px;
+                border-top: 1px solid var(--color-blue);
+                border-bottom: 1px solid var(--color-blue);
+                background-color: var(--color-red);
+                position: relative;
+                & > ul{
+                    position: relative;
+                    width: 100%;
+                    height: 100%;
+                    & > li{
+                        height: 100%;
+                        list-style-type: none;
+                        flex: 1;
+                        border-left: 1px solid var(--color-blue);
+                        border-right: 1px solid var(--color-blue);
+                    }
+                }
+            }
+            & .content{
+                position: relative;
+                overflow: hidden;
+                flex: 1;
+                & > .b{
+                    height: 100%;
+                    padding: 5%;
+                    position: absolute;
+
+                    & > img{
+                        position: relative;
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+                & > .b1{
+                    left: 0;
+                    background-color: var(--color-blue);
+                }
+                & > .b2{
+                    right: 0;
+                    background-color: var(--color-green);
+                }
+            }
+            & .content_left{
+                & > .b1{
+                    width: 90%;
+                }
+                & > .b2{
+                    max-width: 10%;
+                }
+            }
+            & .content_right{
+                & > .b1{
+                    max-width: 10%;
+                }
+                & > .b2{
+                    width: 90%;
+                }
+            }
+            & .content_2{
+                & > .b1{
+                    width: 50%;
+                }
+                & > .b2{
+                    width: 50%;
+                }
+            }
+        }
+        .d-flex{
+            display: flex;
+        }
+        .d-flex-column{
+            display: flex;
+            flex-direction: column;
+        }
+        .d-flex-center{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+    <div class="page">
+        <main class="d-flex-column">
+            <header>
+                <ul class="d-flex">
+                    <li class="d-flex-center">Левая колонка</li>
+                    <li class="d-flex-center">Обе две</li>
+                    <li class="d-flex-center">Правая колонка</li>
+                </ul>
+            </header>
+            <div class="content content_left">
+                <div class="b1 b">
+                    <img src="./assets/cat.jpg" alt="" srcset="">
+                </div>
+                <div class="b2 b">
+                    <img src="./assets/dog.jpg" alt="" srcset="">
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+    <script>
+        const li = document.querySelectorAll('li');
+        const content = document.querySelector('.content');
+        let tecClass = 'content_left';//content_2 content_right
+
+        const mapIndexToClass = {
+            '0': 'content_left',
+            1: 'content_2',
+            2: 'content_right'
+        }
+
+        li.forEach((el, index) => {
+            el.addEventListener('click', () => {
+                if (tecClass) {
+                    content.classList.remove(tecClass);
+                }
+                tecClass = mapIndexToClass[index];
+                content.classList.add(tecClass);
+            })
+        })
+    </script>
+</html>
